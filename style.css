@@ -1,0 +1,223 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    box-sizing: border-box;
+}
+
+body {
+    background: #020617;
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+}
+
+/* BACKGROUND BLOBS */
+.blob {
+    position: fixed;
+    width: 420px;
+    height: 420px;
+    filter: blur(130px);
+    border-radius: 50%;
+    z-index: -2;
+    animation: move 10s infinite alternate ease-in-out;
+}
+.blob1 { background: #00eaff; top: -80px; left: -40px; }
+.blob2 { background: #77ff88; top: 350px; right: -60px; animation-delay: 2s; }
+.blob3 { background: #ff72e9; bottom: -140px; left: 180px; animation-delay: 4s; }
+
+@keyframes move {
+    from { transform: translateY(0) translateX(0); }
+    to { transform: translateY(50px) translateX(60px); }
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 230px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(15px);
+    height: 100vh;
+    padding: 30px 20px;
+    box-shadow: 0 0 20px rgba(0, 238, 255, 0.15);
+    position: fixed;
+    left: 0;
+    top: 0;
+    border-right: 1px solid rgba(255,255,255,0.12);
+}
+
+.sidebar h2 {
+    font-size: 26px;
+    text-align: center;
+    margin-bottom: 20px;
+    color: #00eaff;
+}
+
+.sidebar ul {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.sidebar li {
+    padding: 12px 15px;
+    margin: 10px 0;
+    background: rgba(255,255,255,0.07);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 18px;
+}
+
+.sidebar li:hover {
+    background: #00eaff;
+    color: #000;
+    transform: translateX(6px);
+}
+
+/* MAIN CONTENT */
+.content {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    padding: 30px 40px;
+}
+
+/* HOME HERO */
+.hero {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.title {
+    font-size: 50px;
+    font-weight: 700;
+}
+.title span {
+    color: #00eaff;
+    text-shadow: 0 0 15px #00eaff;
+}
+
+.subtitle {
+    margin-top: 10px;
+    font-size: 18px;
+    opacity: 0.8;
+}
+
+/* DASHBOARD GRID */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    padding: 20px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.15);
+    transition: 0.4s;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 0 35px #00eaff;
+}
+
+.icon {
+    width: 65px;
+    margin-bottom: 15px;
+}
+
+/* PAGE VIEW */
+.page {
+    display: none;
+    animation: fade 0.5s ease;
+}
+
+@keyframes fade {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.page h2 {
+    font-size: 36px;
+    color: #00eaff;
+}
+
+/* TASK CARDS */
+.task-card {
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.14);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.task-card h3 {
+    font-size: 20px;
+}
+
+.task-card button {
+    background: #00eaff;
+    color: black;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.task-card button:hover {
+    transform: scale(1.1);
+}
+
+/* BACK BUTTON */
+.back {
+    background: #00eaff;
+    color: #000;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 20px;
+    font-weight: 600;
+}
+
+/* SCOREBOARD */
+.score-box {
+    background: rgba(255,255,255,0.1);
+    padding: 25px;
+    border-radius: 20px;
+    width: 300px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.score-box h1 {
+    font-size: 60px;
+    margin-top: 10px;
+}
+
+.reset {
+    background: #ff5f5f;
+    margin-top: 25px;
+    padding: 10px 20px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.reset:hover {
+    transform: scale(1.05);
+}

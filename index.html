@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoFuture Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- BACKGROUND BLOBS -->
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>EcoFuture</h2>
+        <ul>
+            <li onclick="openPage('home')">🏠 Home</li>
+            <li onclick="openPage('transport')">🚗 Transport</li>
+            <li onclick="openPage('energy')">⚡ Energy</li>
+            <li onclick="openPage('food')">🥗 Food</li>
+            <li onclick="openPage('water')">💧 Water</li>
+            <li onclick="openPage('scores')">📊 Scores</li>
+        </ul>
+    </aside>
+
+    <!-- MAIN VIEW -->
+    <div class="content">
+
+        <!-- HOME PAGE -->
+        <section id="home" class="page">
+            <header class="hero">
+                <h1 class="title">Eco<span>Future</span> Dashboard</h1>
+                <p class="subtitle">Track, Improve & Gamify Your Environmental Impact 🌱✨</p>
+            </header>
+
+            <section class="dashboard">
+                <div class="card" onclick="openPage('transport')">
+                    <img src="assets/icons/transport.png" class="icon">
+                    <h3>Transport</h3>
+                    <p>Reduce emissions with smart travel</p>
+                </div>
+
+                <div class="card" onclick="openPage('energy')">
+                    <img src="assets/icons/energy.png" class="icon">
+                    <h3>Energy</h3>
+                    <p>Save electricity wisely</p>
+                </div>
+
+                <div class="card" onclick="openPage('food')">
+                    <img src="assets/icons/food.png" class="icon">
+                    <h3>Food</h3>
+                    <p>Choose eco-friendly meals</p>
+                </div>
+
+                <div class="card" onclick="openPage('water')">
+                    <img src="assets/icons/water.png" class="icon">
+                    <h3>Water</h3>
+                    <p>Track usage & reduce waste</p>
+                </div>
+            </section>
+        </section>
+
+        <!-- TEMPLATE FOR CATEGORY PAGES -->
+        <section id="transport" class="page subpage">
+            <h2>🚗 Transport</h2>
+            <p class="desc">Complete tasks and earn Eco Points</p>
+
+            <div class="task-card">
+                <h3>Walk or cycle instead of driving</h3>
+                <button onclick="completeTask('transport', 20)">+20 Points</button>
+            </div>
+
+            <div class="task-card">
+                <h3>Use public transport today</h3>
+                <button onclick="completeTask('transport', 15)">+15 Points</button>
+            </div>
+
+            <button class="back" onclick="openPage('home')">⬅ Back</button>
+        </section>
+
+        <section id="energy" class="page subpage">
+            <h2>⚡ Energy</h2>
+            <p class="desc">Small changes, big impact</p>
+
+            <div class="task-card">
+                <h3>Turn off unused lights</h3>
+                <button onclick="completeTask('energy', 10)">+10 Points</button>
+            </div>
+
+            <div class="task-card">
+                <h3>Use fan instead of AC for 2 hrs</h3>
+                <button onclick="completeTask('energy', 25)">+25 Points</button>
+            </div>
+
+            <button class="back" onclick="openPage('home')">⬅ Back</button>
+        </section>
+
+        <section id="food" class="page subpage">
+            <h2>🥗 Food</h2>
+            <p class="desc">Healthy for you, healthy for planet</p>
+
+            <div class="task-card">
+                <h3>Eat a plant-based meal</h3>
+                <button onclick="completeTask('food', 12)">+12 Points</button>
+            </div>
+
+            <div class="task-card">
+                <h3>Avoid food waste today</h3>
+                <button onclick="completeTask('food', 18)">+18 Points</button>
+            </div>
+
+            <button class="back" onclick="openPage('home')">⬅ Back</button>
+        </section>
+
+        <section id="water" class="page subpage">
+            <h2>💧 Water</h2>
+            <p class="desc">Conserve every drop</p>
+
+            <div class="task-card">
+                <h3>Take a 5-minute quick shower</h3>
+                <button onclick="completeTask('water', 15)">+15 Points</button>
+            </div>
+
+            <div class="task-card">
+                <h3>Turn off tap while brushing</h3>
+                <button onclick="completeTask('water', 8)">+8 Points</button>
+            </div>
+
+            <button class="back" onclick="openPage('home')">⬅ Back</button>
+        </section>
+
+        <!-- SCOREBOARD PAGE -->
+        <section id="scores" class="page subpage">
+            <h2>📊 Eco Scores</h2>
+            <p>Your eco-friendly accomplishments</p>
+
+            <div class="score-box">
+                <h3>Total Eco Points</h3>
+                <h1 id="totalPoints">0</h1>
+            </div>
+
+            <button onclick="resetScores()" class="reset">Reset Scores</button>
+
+            <button class="back" onclick="openPage('home')">⬅ Back</button>
+
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
